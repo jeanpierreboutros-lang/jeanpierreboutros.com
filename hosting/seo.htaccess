@@ -12,32 +12,32 @@ RewriteRule ^ - [E=JPB_OLD_SITE_MIGRATION:1]
 
 # Verified legacy iWeb pages; see domain-migration.json for provenance and intent.
 RewriteCond %{ENV:JPB_OLD_SITE_MIGRATION} =1
-RewriteRule ^studiojpb\.com/Home\.html$ https://www.jeanpierreboutros.com/ [R=301,L,NE,NC]
+RewriteRule ^(?:studiojpb\.com/)?Home\.html$ https://www.jeanpierreboutros.com/ [R=301,L,NE,NC]
 
 RewriteCond %{ENV:JPB_OLD_SITE_MIGRATION} =1
-RewriteRule ^studiojpb\.com/About_Us\.html$ https://www.jeanpierreboutros.com/projects/studio-jpb/ [R=301,L,NE,NC]
+RewriteRule ^(?:studiojpb\.com/)?About_Us\.html$ https://www.jeanpierreboutros.com/projects/studio-jpb/ [R=301,L,NE,NC]
 
 RewriteCond %{ENV:JPB_OLD_SITE_MIGRATION} =1
-RewriteRule ^studiojpb\.com/Clients\.html$ https://www.jeanpierreboutros.com/studio-credits/ [R=301,L,NE,NC]
+RewriteRule ^(?:studiojpb\.com/)?Clients\.html$ https://www.jeanpierreboutros.com/studio-credits/ [R=301,L,NE,NC]
 
 RewriteCond %{ENV:JPB_OLD_SITE_MIGRATION} =1
-RewriteRule ^studiojpb\.com/Services\.html$ https://www.jeanpierreboutros.com/services/ [R=301,L,NE,NC]
-
-# Keep queries before the fragment, with a clean URL when no query exists.
-RewriteCond %{ENV:JPB_OLD_SITE_MIGRATION} =1
-RewriteCond %{QUERY_STRING} !^$
-RewriteRule ^studiojpb\.com/Gallery\.html$ https://www.jeanpierreboutros.com/?%{QUERY_STRING}#gallery [R=301,L,NE,NC]
-
-RewriteCond %{ENV:JPB_OLD_SITE_MIGRATION} =1
-RewriteRule ^studiojpb\.com/Gallery\.html$ https://www.jeanpierreboutros.com/#gallery [R=301,L,NE,NC]
+RewriteRule ^(?:studiojpb\.com/)?Services\.html$ https://www.jeanpierreboutros.com/services/ [R=301,L,NE,NC]
 
 # Keep queries before the fragment, with a clean URL when no query exists.
 RewriteCond %{ENV:JPB_OLD_SITE_MIGRATION} =1
 RewriteCond %{QUERY_STRING} !^$
-RewriteRule ^studiojpb\.com/Contact_Us\.html$ https://www.jeanpierreboutros.com/?%{QUERY_STRING}#contact [R=301,L,NE,NC]
+RewriteRule ^(?:studiojpb\.com/)?Gallery\.html$ https://www.jeanpierreboutros.com/?%{QUERY_STRING}#gallery [R=301,L,NE,NC]
 
 RewriteCond %{ENV:JPB_OLD_SITE_MIGRATION} =1
-RewriteRule ^studiojpb\.com/Contact_Us\.html$ https://www.jeanpierreboutros.com/#contact [R=301,L,NE,NC]
+RewriteRule ^(?:studiojpb\.com/)?Gallery\.html$ https://www.jeanpierreboutros.com/#gallery [R=301,L,NE,NC]
+
+# Keep queries before the fragment, with a clean URL when no query exists.
+RewriteCond %{ENV:JPB_OLD_SITE_MIGRATION} =1
+RewriteCond %{QUERY_STRING} !^$
+RewriteRule ^(?:studiojpb\.com/)?Contact_Us\.html$ https://www.jeanpierreboutros.com/?%{QUERY_STRING}#contact [R=301,L,NE,NC]
+
+RewriteCond %{ENV:JPB_OLD_SITE_MIGRATION} =1
+RewriteRule ^(?:studiojpb\.com/)?Contact_Us\.html$ https://www.jeanpierreboutros.com/#contact [R=301,L,NE,NC]
 
 # Normalize old index and directory URLs directly to the final HTTPS www URL.
 RewriteCond %{ENV:JPB_OLD_SITE_MIGRATION} =1

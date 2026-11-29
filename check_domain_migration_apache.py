@@ -51,10 +51,17 @@ def main():
     query = "utm_source=old&ref=one%20two&encoded=a%2Fb&literal=%26%23"
     for host in ("studiojpb.com", "www.studiojpb.com", "STUDIOJPB.COM", "studiojpb.com:80"):
         for item in mapping["legacy_pages"]:
+            # Test both the original shared-root layout and KnownHost's
+            # addon-domain document-root layout, where the host folder prefix
+            # is not part of the requested URL path.
+            source_paths = [item["source_path"]]
+            if item["source_path"].startswith("/studiojpb.com/"):
+                source_paths.append(item["source_path"].removeprefix("/studiojpb.com"))
             path, separator, fragment = item["destination"].partition("#")
             location = SITE + path + "?" + query + (separator + fragment if separator else "")
-            check(item["source_path"] + "?" + query, host, location=location)
-            check(item["source_path"], host, location=SITE + item["destination"])
+            for source_path in source_paths:
+                check(source_path + "?" + query, host, location=location)
+                check(source_path, host, location=SITE + item["destination"])
         for source, target in (("/index.html", "/"), ("/projects/studio-jpb", "/projects/studio-jpb/"),
                                ("/projects/studio-jpb/index.html", "/projects/studio-jpb/"),
                                ("/missing%20photo%23name.jpg", "/missing%20photo%23name.jpg"),
