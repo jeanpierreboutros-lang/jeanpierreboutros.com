@@ -60,8 +60,11 @@ For future website changes:
    prepends the domain-scoped JPB redirects while retaining the other .htaccess
    rules. Backups are private under the repository's `.deployment-backups/`.
    An invalid existing managed block or symlinked .htaccess stops installation.
-5. Confirm all 60 current sitemap URLs return 200 (update this inventory after later releases), and the live HTML/PDF/assets match
-   the release. Verify these examples:
+5. Start with affected URLs and changed HTML/PDF/assets. For a complete 60-page
+   delivery check, use the bounded sequential audit tools with an explicit
+   request budget and retain accurate partial/full coverage metadata. Follow
+   the [production audit safeguards](MAINTENANCE-2026-12-04.md#provider-root-cause-and-audit-safeguards);
+   do not run concurrent page/resource sweeps. Verify relevant examples:
 
 | Request | Expected result |
 | --- | --- |

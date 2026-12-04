@@ -179,8 +179,9 @@ A static website using HTML, CSS and vanilla JavaScript. No framework, bundler, 
 - `services.py` holds the six service descriptions, FAQs and the reviewed content date.
 - `seo_content.py` holds individual project snippets, sourced case-study context and the existing Zynforge product descriptions.
 - `indexnow.py` prepares notifications offline and requires explicit `--submit` plus exact live-key/page verification before sending.
-- `audit_live.py` performs read-only public delivery checks and writes local evidence.
-- `audit_domain_migration.py` validates live old/new origins, legacy mappings, queries, crawler access and operational exceptions.
+- `audit_live.py` performs bounded, sequential public delivery checks and writes local evidence. Use repeated `--url` options for affected URLs; the default request budget is 25 with a minimum 3-second pause after each completed fetch. Inspect partial-coverage metadata and exit status.
+- `audit_domain_migration.py` validates selected live old/new origins, legacy mappings, queries, crawler access and operational exceptions through the same paced runner. A full matrix needs an explicit larger request budget.
+- `audit_requests.py` enforces serial execution, pacing, per-run budgets and an early stop on access or connection failures. See `AGENTS.md` and the [4 December operational follow-up](docs/MAINTENANCE-2026-12-04.md#provider-root-cause-and-audit-safeguards) before production audits.
 - `check_domain_migration_apache.py` tests migration rules on an isolated Apache fixture.
 - `hosting/domain-migration.json` records the six verified legacy page mappings and migration policy.
 - `studio_credits.py` holds 51 song/album entries, their exact engineering scope and source notes excluded from rendered pages; it generates the homepage disclosures and `/studio-credits/`.
@@ -398,7 +399,7 @@ Documentation-only commits can follow the deployed content commit without changi
 1. Push reviewed changes to `main` on GitHub.
 2. In cPanel Git Version Control, choose the existing repository and update from remote. Confirm the HEAD SHA equals the pushed commit.
 3. Deploy HEAD and wait for completion. Confirm Last Deployed SHA equals the intended release.
-4. Hard-refresh https://www.jeanpierreboutros.com/ and https://jeanpierreboutros.com/. Check all sitemap URLs, affected projects, service pages, updated images and all three profile download links. Verify HTTP/apex/index.html redirects to the HTTPS www canonical, a real 404, search crawler access and GPTBot exclusion. Compare downloaded PDF bytes with the committed artifact when the profile changes.
+4. Start with affected project/service URLs and the changed assets or profile download. Use local checks and unchanged delivery evidence for unaffected files. For wider live verification, use the bounded sequential audit tools with an explicit request budget; inspect their actual coverage before reporting a pass. Verify relevant HTTP/apex/index.html redirects, a real 404, crawler policy and PDF bytes when those parts change. Follow `AGENTS.md` to avoid another production request burst.
 
 The deploy manifest targets `/home/studiojp/public_html/`, confirmed in KnownHost cPanel’s Domains screen for jeanpierreboutros.com. It copies the 60 static pages, fonts, CSS, JavaScript, robots, sitemap, the supplementary llms.txt directory, icons, profile PDF and complete photos directory. Assets and new pages are copied before the homepage and discovery files. Build scripts, the SEO report, this README and Git metadata are not published. Local edits and previews do not deploy the website.
 

@@ -59,3 +59,35 @@ The [credit-request drafts](OUTREACH-DRAFTS.md) now include RY X requests for Qa
 4. Review the drafted credit requests with the owner before sending. Confirm the AUB recipient through an existing production contact.
 
 The November release and audit records remain dated historical evidence. This record supersedes their inventory and current-host instructions without changing what those earlier checks established.
+
+## Provider root cause and audit safeguards
+
+Later on 4 December, KnownHost confirmed that the connection had been blocked
+automatically by Imunify360. Its subsequent access-log evidence identified a
+burst of responsive-image requests carrying this session's
+`JPB-SEO-Recheck/2026-12-04` user agent. The concurrent SEO resource audit caused
+the production connection problem; this supersedes the earlier unknown-cause
+assessment. KnownHost removed the block, and focused home-network checks of the
+homepage and old-domain homepage redirect passed. A host-wide prevention change
+has not been claimed; the provider advised spacing out audit requests.
+
+The original concurrent scratch crawler was archived and disabled. The maintained
+public audit commands now share `audit_requests.py`: one URL fetch at a time,
+at least 3 seconds after each completed fetch, a default 25-fetch budget, and an
+early stop on transport failure or HTTP 403/429/503. Redirect hops remain within
+one fetch. This is a conservative local safeguard, not a provider-confirmed rate
+limit or a guarantee. Concrete provider request limits are still being sought.
+
+Use `--url` repeatedly to check a small affected set. A selected URL produces one
+ordinary audit case, rather than every bot-agent/matrix variant. The `complete`
+field applies to that selected plan; `canonical_pages` is the total inventory,
+and `canonical_pages_checked` states the delivery audit's actual page coverage.
+Without URL selection, the default budget may stop a larger plan early. Partial
+reports are retained, labelled with `stop_reason`, and return exit status 2;
+they must not be called full-site passes. Full audits require an explicit larger
+budget and retain the enforced spacing. Do not run overlapping live audits.
+
+Request pacing, budgets, early stops and report coverage are verified with
+offline transport mocks. No broad live crawl is needed to test these controls.
+These audit tools and operator instructions are excluded from website deployment;
+the production content release remains `7b6f8b4`.

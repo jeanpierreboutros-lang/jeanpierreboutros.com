@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
 """Read-only live domain-migration checks, with real response-header evidence."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from hashlib import sha256
 import json
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
+from zoneinfo import ZoneInfo
 
 from audit_live import fetch
+from audit_requests import add_request_arguments, run_requests, select_tasks
 from check_site import Page, ROOT, SITE
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
+    add_request_arguments(parser)
     args = parser.parse_args()
     mapping = json.loads((ROOT / "hosting/domain-migration.json").read_text())
     paths = [urlsplit(e.findtext("{*}loc")).path
@@ -90,8 +93,9 @@ def main():
                 "expected_final_url": task["destination"], "expected_status": task["expected_status"],
                 "errors": errors, **result}
 
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(run, tasks))
+    tasks = select_tasks(parser, tasks, args.url, lambda task: task["url"])
+    results, request_info = run_requests(tasks, run, min_interval=args.min_interval,
+                                        max_requests=args.max_requests)
     metadata_errors = []
     for path in paths:
         page = ROOT / path.strip("/") / "index.html"
@@ -100,14 +104,16 @@ def main():
         parsed = Page(text)
         if parsed.canonical != [SITE + path]: metadata_errors.append("canonical: " + path)
     failures = [r for r in results if r["errors"]]
-    report = {"checked": "2026-11-24", "canonical_pages": len(paths),
-              "scope": "Live public GETs with normal TLS certificate verification; actual headers and final body hashes. A single network vantage. User-agent tests do not prove operator-IP access, indexing or authority transfer.",
+    report = {"checked": datetime.now(ZoneInfo("Asia/Beirut")).date().isoformat(), "canonical_pages": len(paths),
+              "scope": "Bounded sequential public GET fetches with normal TLS verification; inspect complete and stop_reason for partial coverage. Redirect hops are included within a fetch. A single network vantage. User-agent tests do not prove operator-IP access, indexing or authority transfer.",
               "requests": len(results), "failed_requests": len(failures),
-              "active_metadata_errors": metadata_errors, "results": results}
+              "active_metadata_errors": metadata_errors, "selected_urls": args.url,
+              **request_info, "results": results}
     args.output.write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps({k: report[k] for k in ("requests", "failed_requests", "active_metadata_errors")}))
+    print(json.dumps({k: report[k] for k in ("requests", "failed_requests", "active_metadata_errors", "complete", "stop_reason", "planned_requests", "request_budget", "min_interval_seconds")}))
     for r in failures[:10]: print(r["url"], r["errors"], r["redirects"])
     if failures or metadata_errors: raise SystemExit(1)
+    if not report["complete"]: raise SystemExit(2)
 
 
 if __name__ == "__main__":

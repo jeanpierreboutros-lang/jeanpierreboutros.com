@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only public delivery audit. No account access or search submissions."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -9,7 +9,9 @@ import subprocess
 import tempfile
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
+from zoneinfo import ZoneInfo
 
+from audit_requests import add_request_arguments, run_requests, select_tasks
 from check_site import Page, ROOT, SITE
 
 
@@ -53,6 +55,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True)
     parser.add_argument("--external", action="store_true")
+    add_request_arguments(parser)
     args = parser.parse_args()
     urls = [entry.findtext("{*}loc") for entry in ET.parse(ROOT / "sitemap.xml").findall("{*}url")]
     tasks, assets, external = [], set(), set()
@@ -81,14 +84,23 @@ def main():
             tasks.append((SITE + path, agent, None))
     if args.external:
         tasks.extend((url, "Mozilla/5.0 (compatible; JPB-Link-Audit/1.0)", None) for url in sorted(external))
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(fetch, tasks))
-    report = {"checked": "2026-11-24", "scope": "Single local network vantage; public GET requests only. User agents are spoofable; this does not prove verified operator IP access or global latency.",
-              "canonical_pages": len(urls), "external_destinations": len(external), "results": results}
+    tasks = select_tasks(parser, tasks, args.url, lambda task: task[0])
+    results, request_info = run_requests(tasks, fetch, min_interval=args.min_interval,
+                                        max_requests=args.max_requests)
+    checked_pages = {r["url"] for r in results} & set(urls)
+    successful_pages = {r["url"] for r in results if r["status"] == 200} & set(urls)
+    report = {"checked": datetime.now(ZoneInfo("Asia/Beirut")).date().isoformat(),
+              "scope": "Single local network vantage; bounded sequential public GET fetches. Results can be partial: inspect complete and stop_reason. Redirect hops are included within a fetch. User agents are spoofable; this does not prove verified operator IP access or global latency.",
+              "canonical_pages": len(urls), "canonical_pages_checked": len(checked_pages),
+              "selected_urls": args.url, "external_destinations": len(external),
+              **request_info, "results": results}
     Path(args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
-    print(json.dumps({"requests": len(results), "canonical_200": sum(r["status"] == 200 for r in results[:len(urls)]),
+    print(json.dumps({"requests": len(results), "canonical_200": len(successful_pages),
                       "local_byte_mismatches": sum(r.get("matches_local_bytes") is False for r in results),
-                      "unresolved": sum(bool(r["curl_exit"]) or r["status"] >= 400 for r in results)}))
+                      "unresolved": sum(bool(r["curl_exit"]) or (r["status"] or 0) >= 400 for r in results),
+                      **request_info}))
+    if not report["complete"]:
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":
