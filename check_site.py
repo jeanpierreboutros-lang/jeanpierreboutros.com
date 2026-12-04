@@ -235,7 +235,7 @@ def main():
             target = local_target(ref, path)
             if target:
                 assert target[0].is_file(), (path, ref, "missing local target")
-    assert len({page.titles[0] for page in pages.values()}) == 59, "Duplicate titles"
+    assert len({page.titles[0] for page in pages.values()}) == len(urls), "Duplicate titles"
     assert len({page.meta["description"] for page in pages.values()}) == len(urls), "Duplicate descriptions"
     incoming = Counter()
     for source, page in pages.items():

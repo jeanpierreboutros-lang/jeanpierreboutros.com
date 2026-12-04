@@ -93,7 +93,7 @@ PROJECT_METADATA = {
         "StudioJPB · Recording & Mixing | Jean-Pierre Boutros",
         "StudioJPB in Jounieh, Lebanon, founded by Jean-Pierre Boutros in 2008. Explore his recording, mixing and mastering practice and named release credits."),
     "studio-integration": (
-        "Studio Audio System Integration | Jean-Pierre Boutros",
+        "Merwas & Playsound Studio Integration | Jean-Pierre Boutros",
         "Explore Jean-Pierre Boutros’s audio system integration work at Merwas Studios in Riyadh and Playsound Studios in Lebanon, with related engineering services."),
     "marcel-khalife-amman": (
         "Marcel Khalifé, Amman · Recording | Jean-Pierre Boutros",

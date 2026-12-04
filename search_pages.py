@@ -43,6 +43,8 @@ PAGE_REVIEW_DATES.update({path: "2026-11-24" for path in (
     "/audio-software-developer/", *("/" + s["slug"] + "/" for s in SERVICES),
     *("/projects/" + slug + "/" for slug in PROJECT_METADATA),
 )})
+# Targeted metadata correction reviewed on 4 December; production dates stay unchanged.
+PAGE_REVIEW_DATES["/projects/studio-integration/"] = "2026-12-04"
 
 
 def absolute(path):
