@@ -1,7 +1,9 @@
 # AI search visibility
 
-**Current status, 27 November 2026:** The KnownHost release `fcba4a9` contains 44 canonical pages, including 32 projects and 40 gallery photographs. All 44 live sitemap URLs returned HTTP 200. Search indexing and analytics data were not rechecked for this release. See the [current release handoff](RELEASE-2026-11-27.md). The dated observations below describe earlier releases.
+**Current status, 4 December 2026:** KnownHost reports content release `7b6f8b4` deployed. The site contains 60 canonical pages, 48 projects (29 FOH-filter / 13 monitors-filter), and 40 gallery photographs. The studio project title is now distinct, and all 60 local page checks plus 7,506 Schema.org vocabulary checks pass. Google's post-deployment live test contains the corrected title. See [current maintenance and verification limits](MAINTENANCE-2026-12-04.md).
 
+
+## Historical verification — 24 November 2026
 
 Documentation reconciled **24 November 2026**. Deployed runtime `252b41f` has
 **42 canonical pages**, including the software-development page, and 40 gallery
@@ -52,7 +54,7 @@ actual AI indexing or recommendation.
 | Bing / Copilot | bingbot allowed; verified Bing property and processed sitemap | Search and available AI Performance reports can be reviewed in the existing account; no universal AI citation measurement is claimed. |
 | Grok | Public, crawlable HTML, self-canonicals, verified identity and evidence; existing wildcard access preserved | [xAI Web Search](https://docs.x.ai/developers/tools/web-search) documents web search and page browsing. The reviewed official sources did not establish a publisher-submission endpoint or a verified search crawler token to add. No invented GrokBot entry or direct Grok submission is claimed. |
 
-Claude and the user fetchers were already allowed by the site's wildcard rule. The new explicit entries document and protect the intended policy if general crawler rules change later. They do not by themselves establish a new indexing event. The current site checker tests all eight documented search/fetch identities against the 42 canonical URLs; the focused HTTP evidence above remains the 16 November sample.
+Claude and the user fetchers were already allowed by the site's wildcard rule. The new explicit entries document and protect the intended policy if general crawler rules change later. They do not by themselves establish a new indexing event. The current site checker tests all eight documented search/fetch identities against the 60 current canonical URLs; the focused HTTP evidence above remains the 16 November sample.
 
 The existing `GPTBot` training exclusion is retained. Other training preferences and wildcard access are unchanged. There is no blanket new bot permission, user-agent-based firewall bypass or removal of hosting security protections. User-agent strings alone do not establish that a request comes from an operator.
 

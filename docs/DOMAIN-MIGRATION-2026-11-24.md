@@ -1,5 +1,7 @@
 # StudioJPB domain consolidation — 24 November 2026
 
+**4 December follow-up:** Hosting and DNS have since moved to KnownHost; public recursive DNS returns cp1–cp4.privatesystems.net. The 29 November KnownHost redirect fix `10e1c50` is retained in deployed release `7b6f8b4`. Google old-domain ownership was verified on 4 December after the owner approved a separate TXT addition. Change of Address remains unfiled: Google passed ownership for both sites but could not fetch http://studiojpb.com/ for the required redirect check. Use the [current maintenance handoff](MAINTENANCE-2026-12-04.md) for current status and limits. The infrastructure, expiry and test results below describe 24 November.
+
 Final read-only recheck completed at **13:37:12 Asia/Qatar** on 24 November:
 723 live HTTP requests, zero unexpected failures, 76 direct authoritative-DNS
 queries with no record changes, and four valid HTTPS hostnames. Both hosting
@@ -124,20 +126,18 @@ hosting/mail entry point. Before the release, privately retain the prior managed
 fragment and .htaccess. Revert only this release's fragment and redeploy, preserving
 unrelated rules. Do not change DNS or delete domains as a rollback action.
 
-## Google Search Console: exact remaining procedure
+## Google Search Console: procedure, updated 4 December
 
-The requested Change of Address preparation is complete; submission is a manual
-follow-up. The old domain is not verified in the inspected account. The current
+Old-domain ownership is now verified. Change of Address validation fails because Google cannot fetch the old HTTP homepage; no migration filing has been accepted. The current
 [Google Change of Address instructions](https://support.google.com/webmasters/answer/9370220)
 require ownership of both source and destination and working redirects first.
 
-1. In the same Google account, open Search Console → property selector → Add
-   property → Domain → `studiojpb.com`. Copy Google's actual verification TXT.
-2. HostGator portal → Hosting → cPanel → Zone Editor → Manage `studiojpb.com` →
+1. Completed on 4 December: Domain property `studiojpb.com` is verified in the same existing Google account as the primary domain. Retain its actual ownership TXT.
+2. Completed on 4 December: the separate TXT was added through KnownHost cPanel → Zone Editor → Manage `studiojpb.com` →
    Add Record → TXT. Use the apex name `studiojpb.com.` and the exact supplied
    value. Add a separate TXT record; retain the existing SPF and all mail/DNS
-   records. Save, then Verify in Google. Do not add this at GoDaddy while the
-   authoritative nameservers remain HostGator's.
+   records. Save, then Verify in Google. Do not add this at the registrar or old HostGator zone while
+   the authoritative nameservers remain cp1–cp4.privatesystems.net.
 3. Add/verify URL-prefix properties for `https://studiojpb.com/`,
    `https://www.studiojpb.com/` and `https://www.jeanpierreboutros.com/` as needed;
    verified Domain ownership can verify the corresponding prefixes.
@@ -150,7 +150,7 @@ require ownership of both source and destination and working redirects first.
    and apex; do not assume an apex-only request covers www. The tool covers the
    protocols of its source; this is a domain move, not a separate HTTP→HTTPS move.
 6. Confirm the migration notice and monitor both properties. The primary
-   sitemap remains `https://www.jeanpierreboutros.com/sitemap.xml` with 42 URLs.
+   sitemap remains `https://www.jeanpierreboutros.com/sitemap.xml` with 60 current URLs.
    Retain verification records and source properties.
 
 Keep redirects, old-domain registration, DNS and HTTPS for at least a year,

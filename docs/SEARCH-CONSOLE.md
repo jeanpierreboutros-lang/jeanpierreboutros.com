@@ -1,12 +1,14 @@
 # Search registration and production verification
 
-**Current status, 27 November 2026:** The KnownHost release `fcba4a9` contains 44 canonical pages, including 32 projects and 40 gallery photographs. All 44 live sitemap URLs returned HTTP 200. Search indexing and analytics data were not rechecked for this release. See the [current release handoff](RELEASE-2026-11-27.md). The dated observations below describe earlier releases.
+**Current status, 4 December 2026:** KnownHost reports content release `7b6f8b4` deployed. The site contains 60 canonical pages, 48 projects (29 FOH-filter / 13 monitors-filter), and 40 gallery photographs. The studio project title is now distinct, and all 60 local page checks plus 7,506 Schema.org vocabulary checks pass. Google's post-deployment live test contains the corrected title. See [current maintenance and verification limits](MAINTENANCE-2026-12-04.md).
 
-**Latest domain consolidation, 24 November 2026:** content commit `252b41f` is
+**Historical domain consolidation, 24 November 2026:** content commit `252b41f` is
 live with 480 passing migration checks. The retired StudioJPB web hosts now
 redirect to the primary origin while DNS/mail stay unchanged. Old-domain
 Google/Bing ownership and Google Change of Address remain manual steps in the
 [migration report](DOMAIN-MIGRATION-2026-11-24.md); no migration filing is claimed.
+
+## Historical verification — 24 November 2026
 
 Documentation reconciled **24 November 2026**. The final deployed runtime is
 `252b41f`; the final recheck repeats 480 migration and 243 primary HTTP requests
@@ -30,8 +32,7 @@ See [the release report](RELEASE-2026-11-16.md) and
 
 The sitemap is `https://www.jeanpierreboutros.com/sitemap.xml`. Retain the
 verification DNS records; the existing SPF, mail and other DNS records were
-preserved. Primary-domain verification is complete; old-domain Google/Bing
-ownership and Google Change of Address remain open.
+preserved. Primary Google/Bing verification and old-domain Google ownership are complete as of 4 December. Old-domain Bing ownership remains unverified. Google Change of Address has not been filed because its required old HTTP homepage fetch fails.
 Reports were processing when inspected on 16 November. They were not reopened during the RY X publication session; discovered URLs and accepted requests do not prove that every page is indexed or that a new version has been recrawled.
 
 ## Published release and future deployment checks
@@ -59,7 +60,7 @@ For future website changes:
    prepends the domain-scoped JPB redirects while retaining the other .htaccess
    rules. Backups are private under the repository's `.deployment-backups/`.
    An invalid existing managed block or symlinked .htaccess stops installation.
-5. Confirm all 44 current sitemap URLs return 200 (update this inventory after later releases), and the live HTML/PDF/assets match
+5. Confirm all 60 current sitemap URLs return 200 (update this inventory after later releases), and the live HTML/PDF/assets match
    the release. Verify these examples:
 
 | Request | Expected result |
@@ -81,7 +82,7 @@ access restrictions, email hosts and all other hosted domains intact.
 
 ## Google Search Console maintenance
 
-Primary-domain ownership and submission are complete. Old-domain migration steps
+Primary-domain ownership and submission, plus old-domain Google ownership, are complete. The old-domain migration filing is blocked by Google's HTTP homepage fetch check. Remaining steps
 are in the [migration report](DOMAIN-MIGRATION-2026-11-24.md). The steps below describe future properties,
 verification recovery and routine review; reuse the existing verified property.
 
@@ -153,7 +154,7 @@ Search access is explicitly allowed for Googlebot, bingbot, OAI-SearchBot,
 Claude-SearchBot and PerplexityBot. ChatGPT-User, Claude-User and Perplexity-User
 have explicit public-page access. See [AI search visibility](AI-SEARCH-VISIBILITY.md)
 for official provider references, Grok coverage and verification limits.
-The policy update was deployed in `c9521aa`; [27 focused live checks](ai-search-verification-2026-11-16.json) passed on 16 November. The current 42-page release retains that policy; local robots assertions and 30 public agent-identifying requests pass.
+The policy update was deployed in `c9521aa`; [27 focused live checks](ai-search-verification-2026-11-16.json) passed on 16 November. The current 60-page release retains that policy and passes local robots assertions. The 30 public agent-identifying requests belong to the historical 24 November audit; current provider-IP access is not established.
 GPTBot is disallowed at the owner's request. Other crawler access
 retains the previous wildcard policy; Google-Extended and other training
 controls were not silently changed. This is separate from firewall settings.
@@ -181,7 +182,7 @@ English is maintained as the primary language. Existing Arabic production titles
 retain their language attributes. There are no empty Arabic/French versions,
 automatic translations or incomplete hreflang clusters.
 
-The current 42-page release passes 5,239 official vocabulary property/domain/range checks. Historical evidence: the 16 November release passed 4,980 checks across 40 pages; that result was not extrapolated to the earlier RY X release. The SEO predeployment Apache fixture passed 59 HTTP checks; the migration
+The current 60-page release passes 7,506 official vocabulary property/domain/range checks. The 24 November release passed 5,239 checks across 42 pages. Historical evidence: the 16 November release passed 4,980 checks across 40 pages; that result was not extrapolated to the earlier RY X release. The SEO predeployment Apache fixture passed 59 HTTP checks; the migration
 fixture passed 320 cases, including operational exceptions and host isolation.
 Live TLS was independently validated for all four hostnames. Public byte checks and Google/Bing
 live fetches are now recorded in the release evidence. The published Shareet

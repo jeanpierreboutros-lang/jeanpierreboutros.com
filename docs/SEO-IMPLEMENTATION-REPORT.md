@@ -1,19 +1,21 @@
 # Worldwide SEO and AI search implementation
 
-**Current status, 27 November 2026:** The KnownHost release `fcba4a9` contains 44 canonical pages, including 32 projects and 40 gallery photographs. All 44 live sitemap URLs returned HTTP 200. Search indexing and analytics data were not rechecked for this release. See the [current release handoff](RELEASE-2026-11-27.md). The dated observations below describe earlier releases.
+**Current status, 4 December 2026:** KnownHost reports content release `7b6f8b4` deployed. The site contains 60 canonical pages, 48 projects (29 FOH-filter / 13 monitors-filter), and 40 gallery photographs. The studio project title is now distinct, and all 60 local page checks plus 7,506 Schema.org vocabulary checks pass. Google's post-deployment live test contains the corrected title. See [current maintenance and verification limits](MAINTENANCE-2026-12-04.md).
+
+## Historical verification — 24 November 2026
 
 Documentation reconciled **24 November 2026**. Website: https://www.jeanpierreboutros.com/.
 
 
-## Current published release — 24 November 2026
+## Published release — 24 November 2026 (historical)
 
-The current deployed runtime is `252b41f3414f03f202db2e5b55626369730d8002`,
+The runtime deployed at that time was `252b41f3414f03f202db2e5b55626369730d8002`,
 confirmed in cPanel at **24 November 2026, 13:22:10 (Asia/Qatar)**. It includes
 the international SEO/software release, four faithfully corrected owner-supplied
 RY X gallery photographs and the retired StudioJPB domain migration. Read the
-[final session closeout](SESSION-CLOSEOUT-2026-11-24.md) first for current status.
+[final session closeout](SESSION-CLOSEOUT-2026-11-24.md) for the status at that date.
 
-| Current inventory | Count |
+| Historical inventory, 24 November | Count |
 | --- | ---: |
 | Canonical HTML pages / sitemap URLs | 42 |
 | Homepage / services / projects / directories / software page | 1 / 6 / 30 / 4 / 1 |
@@ -54,7 +56,7 @@ not prove that all current sitemap URLs are indexed. The old StudioJPB domain
 is still absent from both connected accounts; verification, historical URL
 export review and Google Change of Address remain manual follow-ups.
 
-**Urgent renewal:** HostGator Business Plan and cPanel Email Basic both expire
+**Historical renewal observation, 24 November:** HostGator Business Plan and cPanel Email Basic both expire
 **1 December 2026**, with auto-renew **off** for both. No billing or renewal
 setting was changed. The existing analytics implementation is preserved;
 GA4 event-receipt evidence remains dated 16 November.

@@ -1,6 +1,6 @@
 # jeanpierreboutros.com
 
-**Current release, 27 November 2026:** concert content commit `fcba4a9` is live on KnownHost. The site contains 44 canonical pages, 32 projects (20 FOH) and 40 gallery photographs. All 44 sitemap URLs returned HTTP 200 in the post-release check. The new AUB and Doha concerts and the hosting workflow are documented in the [release and hosting handoff](docs/RELEASE-2026-11-27.md).
+**Current release, 4 December 2026:** metadata correction `7b6f8b4` is deployed on KnownHost, retaining the 29 November StudioJPB redirect fix. The site contains 60 canonical pages, 48 projects (29 FOH-filter / 13 monitors-filter) and 40 gallery photographs. Google's post-deployment live test contains the corrected studio project title. See [current maintenance and handoff](docs/MAINTENANCE-2026-12-04.md) for checks, limits and remaining work.
 
 **Migration follow-up:** retain HostGator access until KnownHost confirms the post-cutover incremental email sync for julienboutros.com and mailbox contents are verified. The support ticket was awaiting a response from the owner; do not send a reply without authorization. The earlier 1 December expiry date should be verified in the relevant account.
 
@@ -70,7 +70,8 @@ These files are repository documentation and are excluded from the public websit
 
 | Document | Purpose and scope |
 | --- | --- |
-| [Current release and hosting handoff](docs/RELEASE-2026-11-27.md) | KnownHost deployment, AUB concert, verification and migration follow-up |
+| [Current maintenance and handoff](docs/MAINTENANCE-2026-12-04.md) | 60-page inventory, published title fix, search follow-up and hosting limits |
+| [November KnownHost handoff](docs/RELEASE-2026-11-27.md) | Earlier AUB/Doha concert deployment and email-migration follow-up |
 | [24 November session closeout](docs/SESSION-CLOSEOUT-2026-11-24.md) | Historical HostGator-era deployment and follow-up |
 | [Final read-only recheck](docs/domain-migration-recheck-2026-11-24.json) | 723 live requests; both authoritative DNS servers; HTTPS, Google/Bing and renewal status |
 | [Domain migration](docs/DOMAIN-MIGRATION-2026-11-24.md) | Audit, historic URL map, live headers, mail preservation and search-console procedures |
@@ -109,11 +110,11 @@ Published design revision, 16 November 2026: the portfolio uses a production-fol
 
 The StudioJPB entry and detail use the close-up of Manley outboard equipment. The opening flows directly into Selected Work.
 
-The project browser starts with all 32 projects, ordered by date within year groups. The Featured filter retains Nancy Ajram at L'Olympia, Abeer Nehme with the Qatar Philharmonic, Marcel Khalifé in Muscat, Al Shami at Ehdeniyat, Nancy's Baligh Hamdi Night monitor credit, and The Eighties in Kuwait, in chronological order. Other filters expose FOH, Monitors, Broadcast, Studio and Technical categories. Empty year groups disappear when filtering. Homepage project links point to dedicated `/projects/<slug>/` pages and progressively open the complete sourced description in a native modal when JavaScript is available. The existing homepage project anchors still work. Each modal also offers an ordinary link to the full project page. Closing a project restores focus to its originating link. Opening a photograph inside a project uses the existing image viewer, and closing it returns to the project.
+The project browser starts with all 48 projects, ordered by date within year groups. The Featured filter retains Nancy Ajram at L'Olympia, Abeer Nehme with the Qatar Philharmonic, Marcel Khalifé in Muscat, Al Shami at Ehdeniyat, Nancy's Baligh Hamdi Night monitor credit, and The Eighties in Kuwait, in chronological order. Other filters expose FOH, Monitors, Broadcast, Studio and Technical categories. Empty year groups disappear when filtering. Homepage project links point to dedicated `/projects/<slug>/` pages and progressively open the complete sourced description in a native modal when JavaScript is available. The existing homepage project anchors still work. Each modal also offers an ordinary link to the full project page. Closing a project restores focus to its originating link. Opening a photograph inside a project uses the existing image viewer, and closing it returns to the project.
 
-`projects` in `build.py` holds the compact card summaries and filter categories. Its source order must match `PROJECT_DETAILS`; the build validates matching anchors. `project_dates` holds confirmed dates and their display labels; `card_order` sorts the rendered index newest first. Month-only and year-only records retain that precision; undated events follow dated events in the same year. StudioJPB and integration remain ongoing practices rather than dated events. The `/projects/` directory and related project lists use the same chronology. All 32 project descriptions remain available without JavaScript. The gallery initially shows six photographs of engineering work, with a control to show all 40; the image viewer always includes every photograph. The project header keeps its title, role and close button visible while scrolling. Links from a project to another section close the project and move focus to that section. The one-page PDF includes the confirmed production roles and 16 links to dedicated project pages. It is linked from the opening, About and Contact sections.
+`projects` in `build.py` holds the compact card summaries and filter categories. Its source order must match `PROJECT_DETAILS`; the build validates matching anchors. `project_dates` holds confirmed dates and their display labels; `card_order` sorts the rendered index newest first. Month-only and year-only records retain that precision; undated events follow dated events in the same year. StudioJPB and integration remain ongoing practices rather than dated events. The `/projects/` directory and related project lists use the same chronology. All 48 project descriptions remain available without JavaScript. The gallery initially shows six photographs of engineering work, with a control to show all 40; the image viewer always includes every photograph. The project header keeps its title, role and close button visible while scrolling. Links from a project to another section close the project and move focus to that section. The one-page PDF includes the confirmed production roles and 17 links to dedicated project pages. It is linked from the opening, About and Contact sections.
 
-Historical content addition, 16 November 2026: Shareet · Tarteeb at Al Mayassa Theatre, QNCC, Doha, on 14 November 2026 became the newest FOH entry at that release. That build contained 40 canonical pages, 29 project records (17 FOH) and 35 gallery images. RY X leads the current 32-project index. The downloadable profile remains the existing one-page selection.
+Historical content addition, 16 November 2026: Shareet · Tarteeb at Al Mayassa Theatre, QNCC, Doha, on 14 November 2026 became the newest FOH entry at that release. That build contained 40 canonical pages, 29 project records (17 FOH) and 35 gallery images. RY X leads the current 48-project index. The downloadable profile remains the existing one-page selection.
 
 ## Current project register
 
@@ -151,6 +152,22 @@ Historical content addition, 16 November 2026: Shareet · Tarteeb at Al Mayassa 
 | Nancy Ajram - Bnoss Jounieh | FOH engineer | Fouad Chehab Stadium, Jounieh, Lebanon; 18 August 2022 | `#nancy-ajram-jounieh` |
 | Mazeej by Lucas Sakr - On Stage at NDU | FOH engineer | Bechara El Rahi Theater, NDU, Zouk Mosbeh, Lebanon; 11 March 2019 | `#mazeej-ndu` |
 | Beirut the Sea Lover | 3D sound mixing | Roman Baths, downtown Beirut, Lebanon; 14 June 2019 | `#beirut-the-sea-lover` |
+| Nancy Ajram — Kingdom Tour | Monitor engineer | Riyadh · 2024; 16 August 2024 | `#nancy-ajram-riyadh-august-2024` |
+| Nancy Ajram — Byblos International Festival | Monitor engineer | Byblos · 2024; 26 July 2024 | `#nancy-ajram-byblos-2024` |
+| Nancy Ajram — Paramount Fine Foods Centre | FOH & monitor engineer | Mississauga · 2024; 2 March 2024 | `#nancy-ajram-mississauga-2024` |
+| Nancy Ajram — Riyadh Season | Monitor engineer | Riyadh · 2024; 2 February 2024 | `#nancy-ajram-riyadh-february-2024` |
+| Nancy Ajram — AlUla Moments | Monitor engineer | AlUla · 2024; 11 January 2024 | `#nancy-ajram-alula-2024` |
+| Nancy Ajram — Casino du Liban | FOH & monitor engineer | Jounieh · 2023; 3 August 2023 | `#nancy-ajram-casino-liban-2023` |
+| Nancy Ajram — New Alamein Festival | FOH & monitor engineer | New Alamein · 2023; 28 July 2023 | `#nancy-ajram-alamein-2023` |
+| Nancy Ajram — Pechanga Theater | FOH & monitor engineer | Temecula · 2023; 19 March 2023 | `#nancy-ajram-temecula-2023` |
+| Nancy Ajram — Encore Theater at Wynn Las Vegas | FOH & monitor engineer | Las Vegas · 2023; 18 March 2023 | `#nancy-ajram-las-vegas-2023` |
+| Nancy Ajram — Salle Wilfrid-Pelletier, Place des Arts | FOH & monitor engineer | Montréal · 2023; 12 March 2023 | `#nancy-ajram-montreal-2023` |
+| Nancy Ajram — 713 Music Hall | FOH & monitor engineer | Houston · 2023; 10 March 2023 | `#nancy-ajram-houston-2023` |
+| Nancy Ajram — February Kuwait Festival | Monitor engineer | Kuwait · 2023; 10 February 2023 | `#nancy-ajram-kuwait-february-2023` |
+| Nancy Ajram — Qatar Fashion United · Stadium 974 | FOH & monitor engineer | Doha · 2022; 16 December 2022 | `#nancy-ajram-qatar-fashion-2022` |
+| Nancy Ajram — Red Sea Film Festival | Monitor engineer | Jeddah · 2022; 8 December 2022 | `#nancy-ajram-red-sea-2022` |
+| Nancy Ajram — Ayla Music Festival | Monitor engineer | Aqaba · 2022; 18 June 2022 | `#nancy-ajram-ayla-aqaba-2022` |
+| Nancy Ajram — MDLBEAST Soundstorm | FOH & monitor engineer | Riyadh · 2021; 19 December 2021 | `#nancy-ajram-soundstorm-2021` |
 
 Production roles come from Jean-Pierre's confirmations, original biography or explicit published engineering credits. Event coverage alone establishes context, not his engineering assignment; the official Beirut the Sea Lover page explicitly names his 3D sound mixing credit. Nancy Ajram's monitor credits apply specifically to her performances.
 
@@ -168,7 +185,7 @@ A static website using HTML, CSS and vanilla JavaScript. No framework, bundler, 
 - `hosting/domain-migration.json` records the six verified legacy page mappings and migration policy.
 - `studio_credits.py` holds 51 song/album entries, their exact engineering scope and source notes excluded from rendered pages; it generates the homepage disclosures and `/studio-credits/`.
 - `docs/studio-credit-research.json` reconciles the initial 36-name audit and five added artists to the 41 collaboration names in that review; the research records above preserve role evidence, owner confirmations and recorded search batches.
-- `search_pages.py` generates 41 additional HTML pages, shared metadata, linked JSON-LD entities, sitemap and robots files.
+- `search_pages.py` generates 59 additional HTML pages, shared metadata, linked JSON-LD entities, sitemap and robots files.
 - `check_site.py` validates the generated inventory, links, metadata, images, specific credits and crawler rules.
 - `hosting/seo.htaccess` contains domain-scoped canonical redirects; `hosting/install-seo.sh` merges the managed block and privately backs up existing rules.
 - `fonts/` contains the original typefaces, CSS, provenance manifest and SIL Open Font Licenses.
@@ -178,7 +195,7 @@ A static website using HTML, CSS and vanilla JavaScript. No framework, bundler, 
 - `build_profile.py` creates the downloadable one-page professional profile.
 - `output/pdf/jean-pierre-boutros-profile.pdf` is the published profile PDF.
 - `photos/` holds originals; `photos/optimized/` holds generated derivatives.
-- `.cpanel.yml` copies runtime files and photos to HostGator's document root.
+- `.cpanel.yml` copies runtime files and photos to KnownHost's confirmed document root.
 
 The homepage follows: introduction → selected work → collaborations and television → biography, expertise and factual FAQs → Zynforge → gallery → contact. Its navigation, animation and original section anchors, including `#tv`, remain valid. Service links use the existing expertise list and a compact footer directory. Dedicated pages reuse the same palette, typography, navigation, imagery and layout components. English remains the maintained language; no incomplete translations or hreflang alternates are generated.
 
@@ -187,7 +204,7 @@ The homepage follows: introduction → selected work → collaborations and tele
 Jean-Pierre confirmed X `@JPbboutros` and LinkedIn
 `https://www.linkedin.com/in/jeanpierreboutros/` on 16 November 2026.
 The homepage contact section links to both alongside the existing Instagram and
-Facebook profiles. The Person entity on all 42 current pages includes all four profiles
+Facebook profiles. The Person entity on all 60 current pages includes all four profiles
 in `sameAs`, using the same stable identity. Social links retain accessible
 new-tab labels and safe external-link attributes; the row wraps on narrow
 screens. These links associate profiles with the professional identity without
@@ -246,7 +263,7 @@ Featured image links use explicit `gallery_data` indices and `data-gallery-index
 
 ## Event sources and photograph records
 
-RY X with the Qatar Philharmonic Orchestra took place at QNCC, Auditorium 3, Doha, on 23 November 2026, within Doha Film Festival’s DFF Music programme. Jean-Pierre directly confirmed his FOH engineer role. The official festival and orchestra listings establish the event context; the attributed Doha Film Institute portrait is promotional, not a photograph of this performance. The project was published on 24 November as `04a1d8a`. See [event and image provenance](docs/ry-x-qatar-philharmonic-research-2026-11-23.json) and [live delivery evidence](docs/ry-x-qatar-philharmonic-live-verification-2026-11-24.json). An owner-supplied concert or FOH photograph is an optional future improvement.
+RY X with the Qatar Philharmonic Orchestra took place at QNCC, Auditorium 3, Doha, on 23 November 2026, within Doha Film Festival’s DFF Music programme. Jean-Pierre directly confirmed his FOH engineer role. The official festival and orchestra listings establish the event context; the attributed Doha Film Institute portrait is promotional, not a photograph of this performance. The project was published on 24 November as `04a1d8a`. See [event and image provenance](docs/ry-x-qatar-philharmonic-research-2026-11-23.json) and [live delivery evidence](docs/ry-x-qatar-philharmonic-live-verification-2026-11-24.json). Four owner-supplied RY X concert photographs were subsequently published in the gallery; see [the gallery release](docs/GALLERY-UPDATE-2026-11-24.md).
 
 Shareet: The 80s and 90s Concert was presented by Tarteeb, supported by Qatar Calendar and led by conductor Khaled Nouri at Al Mayassa Theatre, QNCC, on 14 November 2026. Jean-Pierre confirmed his FOH role on 16 November 2026. Tarteeb’s Arabic description on Virgin Megastore Tickets confirms the production context, date and hall; the public 25° North listing cross-checks those details and supplies the promotional artwork. The image is labelled as artwork, with Tarteeb / Qatar Calendar attribution via 25° North. Its source WebP is preserved and responsive derivatives are generated locally. No performers are inferred from the programme’s list of songs. See [the research record](docs/tarteeb-shareet-research-2026-11-16.json) and [the event listing](https://www.25north.qa/en/events/shareet-80s-90s-concert-qncc-2026).
 
@@ -296,7 +313,7 @@ Mazeej by Lucas Sakr: Jean-Pierre confirmed FOH for the NDU concert, then correc
 
 ## Studio credit research
 
-The current audit covers all 41 artist/ensemble collaboration names. The published directory contains 51 unique song/album entries across 27 credited artists, arranged in 27 groups. A shared release appears once in the directory even when it is documented under both artists in the research audit. Albums count as one entry; private track lists do not increase the total.
+The historical studio-credit audit covers 41 artist/ensemble names; the current collaboration list contains 43 names, with RY X and Qatar Philharmonic documented separately. The published directory contains 51 unique song/album entries across 27 credited artists, arranged in 27 groups. A shared release appears once in the directory even when it is documented under both artists in the research audit. Albums count as one entry; private track lists do not increase the total.
 
 Thirteen entries carry Jean-Pierre’s direct role confirmations: Salah El Kurdi’s Taii Nkhoun; Ria Ellinidou’s Στα Κόκκινα and Όταν Αγαπάς; Salim Assaf’s Shu Hal Hob and Eza Fik; Ramy Ayach’s Ma Bensak; Abeer Nehme’s Fallou, Hikayi, Fi Asfour and Kil Ma T’illi; Al Walid Hallani’s Zeffo El Amar; Mohammed Islam’s Nheb El Dini; and Rasha Rizk’s اللعبة (The Play). Their links identify official artist/label releases, album audio or the Spotify album. A release link identifies the work; the owner confirmation establishes the role where a public engineering credit was not found. Cyrine Abdel Nour’s Aamellon Aeqdi is corroborated by her official music video.
 
@@ -331,7 +348,7 @@ Gallery captions describe visible content and established portfolio facts. Add s
 
 ## Downloadable professional profile
 
-The opening, About and Contact sections offer a one-page A4 PDF with a biography, portrait, seven areas of expertise, ten production groups covering nineteen concert productions or broadcasts and Golden Album, studio and software work, television credits and clickable contact details. A compact Ehdeniyat 2025 block lists Abeer Nehme and Al Shami as FOH credits and Adam as a monitor credit, with each date and links to the project cards. Nancy Ajram's group identifies the Olympia FOH role separately from her four monitor credits in Dubai and Saudi Arabia. Marcel Khalifé's group covers FOH for Al Sharq Symphony in Istanbul and the Muscat engagement, plus monitors and recording at Amman Citadel. Abeer Nehme's group includes FOH in Qatar and Baalbeck and audio technical supervision for On the Steps of Marco Polo at Beiteddine with Charbel Rouhana; her Ehdeniyat credit remains in the festival block. Carole Samaha’s Golden Album mixing/mastering credit appears under Studio & systems. The footer links to the full studio credits directory. The Diman FOH project is also included. Nancy's grouped monitor credits use years in the profile; the website project cards and register retain the complete dates and venues. The complete collaboration list remains on the website. The download URL includes a content fingerprint so updated profiles do not reuse old cached files. The PDF is committed; normal website builds do not require PDF libraries.
+The opening, About and Contact sections offer the selected one-page A4 profile published on 27 November 2026. It includes confirmed concert, studio, broadcast and software work, with Nancy Ajram FOH and monitor roles distinguished. RY X with Qatar Philharmonic, Charbel Rouhana at AUB, and both Cartoon Orchestra performances are included. The PDF has selectable text and 21 links, including 17 dedicated project links; the full 48-project inventory remains on the website. All three download links share the current PDF fingerprint. See [the profile release record](docs/NANCY-CONCERTS-2026-11-27.md). The PDF is committed; normal website builds do not require PDF libraries.
 
 The profile remains one A4 page; production links point directly to canonical project pages. To update it, edit `build_profile.py`, then run:
 
@@ -365,14 +382,14 @@ Before deployment:
 1. Run `python3 build.py`, `python3 check_site.py`, `node --check main.js`, `sh -n hosting/install-seo.sh` and `git diff --check`. For domain/range checks, download the official Schema.org vocabulary separately and run `python3 check_site.py --vocabulary /path/to/schemaorg-current-https.jsonld`. No network request is made by the checker.
 2. Check desktop and mobile layouts, especially 320px and 400px widths.
 3. Verify mobile menu keyboard focus, Escape, destination focus and scroll unlocking.
-4. Verify Featured (6), All work (32), FOH (20), Monitors (6), Broadcast (1), Studio (3), and Technical (2) filters. Open a project, enlarge its image, close the image viewer with Escape, then close the project and check focus restoration. Test a direct project URL and the gallery show-all control. Check the full descriptions remain available without JavaScript.
+4. Verify Featured (6), All work (48), FOH (29), Monitors (13), Broadcast (1), Studio (3), and Technical (2) filters. Open a project, enlarge its image, close the image viewer with Escape, then close the project and check focus restoration. Test a direct project URL and the gallery show-all control. Check the full descriptions remain available without JavaScript.
 5. Confirm images and section links resolve and project links point to the intended source.
 6. If the PDF changed, render and inspect it; verify all production dates and roles, one A4 page, embedded fonts, and working project/contact links. Check all three website download links use the new PDF fingerprint and size.
 7. Review the final local preview. For documentation-only changes, validate the affected records and links; repeat interaction checks when behavior changes.
 
 ## Deployment
 
-Repository: https://github.com/jeanpierreboutros-lang/jeanpierreboutros.com.git. Published branch: `main`. KnownHost cPanel checkout: `/home/studiojp/repositories/jpb-knownhost`. The document root is `/home/studiojp/public_html/`. Content commit `fcba4a9fd3e26520816d6b085fb562a8a804a2f8` was deployed on 27 November 2026; cPanel reported completion and the live homepage, project page, sitemap, stylesheet and poster returned HTTP 200. All 44 live sitemap URLs returned HTTP 200. The [current release handoff](docs/RELEASE-2026-11-27.md) records the checks and limits.
+Repository: https://github.com/jeanpierreboutros-lang/jeanpierreboutros.com.git. Published branch: `main`. KnownHost cPanel checkout: `/home/studiojp/repositories/jpb-knownhost`. The document root is `/home/studiojp/public_html/`. Content commit `7b6f8b43f403a53af799efc97373137c0f2f6731` was deployed on 4 December 2026 at 11:53:49 AM (Asia/Beirut); cPanel's Last Deployed SHA matched. Google's live test confirmed the corrected project title. The [current maintenance handoff](docs/MAINTENANCE-2026-12-04.md) distinguishes the successful initial 60-page HTML crawl from later direct-network timeouts and focused post-patch verification.
 
 Historical portfolio release `24ec55eef9540cb49fab5f49328399e631a13c05` was deployed through HostGator on 3 November 2026 at 00:00:01 (Asia/Beirut). cPanel’s Last Deployed SHA matched. All 39 canonical pages and 152 referenced resources matched local bytes; redirects, the real 404 and unpublished source/research paths passed checks. See [the verification record](docs/portfolio-release-verification-2026-11-03.json).
 
@@ -383,7 +400,7 @@ Documentation-only commits can follow the deployed content commit without changi
 3. Deploy HEAD and wait for completion. Confirm Last Deployed SHA equals the intended release.
 4. Hard-refresh https://www.jeanpierreboutros.com/ and https://jeanpierreboutros.com/. Check all sitemap URLs, affected projects, service pages, updated images and all three profile download links. Verify HTTP/apex/index.html redirects to the HTTPS www canonical, a real 404, search crawler access and GPTBot exclusion. Compare downloaded PDF bytes with the committed artifact when the profile changes.
 
-The deploy manifest targets `/home/studiojp/public_html/`, confirmed in KnownHost cPanel’s Domains screen for jeanpierreboutros.com. It copies the 44 static pages, fonts, CSS, JavaScript, robots, sitemap, the supplementary llms.txt directory, icons, profile PDF and complete photos directory. Assets and new pages are copied before the homepage and discovery files. Build scripts, the SEO report, this README and Git metadata are not published. Local edits and previews do not deploy the website.
+The deploy manifest targets `/home/studiojp/public_html/`, confirmed in KnownHost cPanel’s Domains screen for jeanpierreboutros.com. It copies the 60 static pages, fonts, CSS, JavaScript, robots, sitemap, the supplementary llms.txt directory, icons, profile PDF and complete photos directory. Assets and new pages are copied before the homepage and discovery files. Build scripts, the SEO report, this README and Git metadata are not published. Local edits and previews do not deploy the website.
 
 The document root is shared with the existing main hosting site. Deployment copies files without purging other content or changing domain mappings. The redirect installer prepends only the clearly marked JPB block, preserves existing non-JPB .htaccess rules, rejects malformed managed blocks and symlinked .htaccess files, and stores backups in the repository’s non-public `.deployment-backups/`. Canonical redirects apply to jeanpierreboutros.com and www.jeanpierreboutros.com. The separately reviewed migration rules also consolidate studiojpb.com and www.studiojpb.com. Other domains and mail hostnames remain outside these rules; robots, certificate validation and hosting/mail entry points are exempt from old-host migration. Inspect live behaviour after deployment; local Apache/TLS tests cover canonical redirects and preservation of existing access restrictions.
 
