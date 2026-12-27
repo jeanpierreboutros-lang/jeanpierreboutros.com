@@ -34,6 +34,7 @@ artists = [
     "Ziad Bourji", "Sarina Cross", "Ziad Jamal", "Mouhamad Khairy", "Mohammed Islam",
     "Manel Mallat", "Faraj Hanna", "Mike Massy", "Ria Ellinidou", "Marina Viotti",
     "Lebanese National Philharmonic Orchestra", "RY X", "Qatar Philharmonic Orchestra",
+    "Marwan Khoury", "Boudchart",
 ]
 
 # Captions describe visible content, without guessing venues or artists.
@@ -140,6 +141,18 @@ new_nancy_event_images = {
 }
 
 gallery_sources = {
+    "marwan-khoury-casino-du-liban-2026.webp": {
+        "name": "PGM / Beiruting", "label": "Event artwork",
+        "alt": "Marwan Khoury event artwork for the 18 and 19 December concerts at Casino du Liban Theatre",
+        "url": "https://www.beiruting.com/events/44990/marwan-khoury-at-casino-du-liban",
+        "image_url": "https://api.beiruting.com/images/1862x873xi/Events-P-1110-639274969933884956.webp",
+    },
+    "boudchart-beirut-hall-2026.webp": {
+        "name": "Beirut Hall / Beiruting", "label": "Event artwork",
+        "alt": "Boudchart concert artwork for Beirut Hall on 26 December, showing the artist against a gold background",
+        "url": "https://www.beiruting.com/events/45051/boudchart-at-beirut-hall",
+        "image_url": "https://api.beiruting.com/images/1862x873xi/Screenshot-2026-11-26-080953.webp",
+    },
     "nancy-qatar-fashion-2022.jpg": {"name": "Event video", "url": "https://www.youtube.com/watch?v=XUktgK78xCI", "label": "Event image"},
     "nancy-ayla-aqaba-2022.jpg": {"name": "Concert video", "url": "https://www.youtube.com/watch?v=sL7DQgGiyWo", "label": "Event image"},
     "nancy-red-sea-2022.jpg": {"name": "Event video", "url": "https://www.youtube.com/watch?v=YOxaZOChS5c", "label": "Event image"},
@@ -306,6 +319,8 @@ def nav_links(css=""):
 
 
 artist_projects = {
+    "Marwan Khoury": ("marwan-khoury-casino-du-liban-2026", "Monitor engineer · Casino du Liban, 2026"),
+    "Boudchart": ("boudchart-beirut-hall-2026", "FOH engineer · Beirut Hall, 2026"),
     "RY X": ("ry-x-qatar-philharmonic-doha", "FOH engineer · Doha Film Festival, 2026"),
     "Qatar Philharmonic Orchestra": ("ry-x-qatar-philharmonic-doha", "FOH engineer · RY X, Doha Film Festival, 2026"),
     "Al Shami": ("ehdeniyat-al-shami", "FOH engineer · Ehdeniyat, 2025"),
@@ -1097,6 +1112,37 @@ PROJECT_DETAILS += f'''
 
 # Card summaries stay separate from the full, sourced project descriptions above.
 # Tuple fields: anchor, artist/title, production, location/date, role, category, photo, featured.
+PROJECT_DETAILS += f'''
+        <article class="project-event" id="marwan-khoury-casino-du-liban-2026" aria-labelledby="marwan-casino-title" data-reveal>
+          <a class="event-media" href="{asset_url('photos/marwan-khoury-casino-du-liban-2026.webp')}" target="_blank" rel="noopener noreferrer">
+            {image("marwan-khoury-casino-du-liban-2026.webp", "Marwan Khoury event artwork advertising the 18 and 19 December concerts at Casino du Liban Theatre", sizes="(max-width: 760px) 100vw, 50vw")}
+          </a>
+          <div class="project-copy">
+            <p class="eyebrow">Casino du Liban Theatre · Lebanon · 18 December 2026</p>
+            <h3 id="marwan-casino-title">Marwan Khoury<br /><em>Casino du Liban</em></h3>
+            <p class="project-role">Monitor engineer for Marwan Khoury</p>
+            <p>Monitor engineering for Marwan Khoury’s concert at Casino du Liban Theatre in Jounieh, Lebanon, on 18 December 2026.</p>
+            <p>The performance opened his two-night December engagement at the venue. Jean-Pierre’s credit here covers the 18 December concert.</p>
+            <a class="text-link" href="https://www.casinoduliban.com.lb/events" target="_blank" rel="noopener noreferrer">View the venue’s event programme <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+            <p class="source-note">Event artwork: PGM, via <a href="https://www.beiruting.com/events/44990/marwan-khoury-at-casino-du-liban" target="_blank" rel="noopener noreferrer">Beiruting<span class="sr-only"> (opens in a new tab)</span></a></p>
+          </div>
+        </article>
+        <article class="project-event" id="boudchart-beirut-hall-2026" aria-labelledby="boudchart-beirut-title" data-reveal>
+          <a class="event-media" href="{asset_url('photos/boudchart-beirut-hall-2026.webp')}" target="_blank" rel="noopener noreferrer">
+            {image("boudchart-beirut-hall-2026.webp", "Boudchart concert artwork for Beirut Hall on 26 December, showing the artist against a gold background", sizes="(max-width: 760px) 100vw, 50vw")}
+          </a>
+          <div class="project-copy">
+            <p class="eyebrow">Beirut Hall · Sin El Fil, Lebanon · 26 December 2026</p>
+            <h3 id="boudchart-beirut-title">Boudchart<br /><em>Beirut Hall</em></h3>
+            <p class="project-role">FOH engineer</p>
+            <p>Front-of-house engineering for Boudchart’s concert at Beirut Hall Venue, Sin El Fil, Lebanon, on 26 December 2026.</p>
+            <p>Jean-Pierre handled the audience mix for this live performance, part of the venue’s December concert programme.</p>
+            <a class="text-link" href="https://tickit.co/events/5b4qGwIkXydiYVDXn1lC" target="_blank" rel="noopener noreferrer">View the event listing <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+            <p class="source-note">Event artwork: Beirut Hall, via <a href="https://www.beiruting.com/events/45051/boudchart-at-beirut-hall" target="_blank" rel="noopener noreferrer">Beiruting<span class="sr-only"> (opens in a new tab)</span></a></p>
+          </div>
+        </article>
+'''
+
 projects = [
     ("the-eighties", "The Eighties… The Knockout", "National Theatre · JACC", "Kuwait · 2026", "FOH engineer", "foh", 0, True),
     ("marina-viotti", "Marina Viotti", "Opera under the stars", "Zouk Mikael · 2026", "FOH engineer", "foh", 1, False),
@@ -1146,10 +1192,14 @@ projects = [
     ("nancy-ajram-riyadh-august-2024", "Nancy Ajram", "Kingdom Tour", "Riyadh · 2024", "Monitor engineer", "monitors", "nancy-riyadh-august-2024.jpg", False),
     ("nancy-ajram-ayla-aqaba-2022", "Nancy Ajram", "Ayla Music Festival", "Aqaba · 2022", "Monitor engineer", "monitors", "nancy-ayla-aqaba-2022.jpg", False),
     ("nancy-ajram-qatar-fashion-2022", "Nancy Ajram", "Qatar Fashion United · Stadium 974", "Doha · 2022", "FOH & monitor engineer", "foh", "nancy-qatar-fashion-2022.jpg", False),
+    ("marwan-khoury-casino-du-liban-2026", "Marwan Khoury", "Casino du Liban Theatre", "Jounieh · 2026", "Monitor engineer", "monitors", "marwan-khoury-casino-du-liban-2026.webp", False),
+    ("boudchart-beirut-hall-2026", "Boudchart", "Beirut Hall", "Sin El Fil · 2026", "FOH engineer", "foh", "boudchart-beirut-hall-2026.webp", False),
 ]
 # Preserve the precision of the confirmed dates; a year-only credit stays year-only.
 # Ongoing studio practices are separate from dated productions.
 project_dates = {
+    "marwan-khoury-casino-du-liban-2026": ("2026-12-18", "18 December 2026"),
+    "boudchart-beirut-hall-2026": ("2026-12-26", "26 December 2026"),
     "nancy-ajram-qatar-fashion-2022": ("2022-12-16", "16 December 2022"),
     "nancy-ajram-ayla-aqaba-2022": ("2022-06-18", "18 June 2022"),
     "nancy-ajram-red-sea-2022": ("2022-12-08", "8 December 2022"),
@@ -1234,7 +1284,8 @@ for project, article in zip(projects, project_articles):
                "Cartoon Orchestra event artwork for QNCC, Doha" if filename == "cartoon-orchestra-doha-2025.png" else "AUB concert poster for Echo – Sadā by Charbel Rouhana" if filename == "charbel-rouhana-aub-echo-2026.jpg" else f"Nancy Ajram concert event image · {filename}" if filename.startswith("nancy-") else "Studio audio equipment used in Jean-Pierre Boutros’s engineering work")
     source = gallery_sources.get(filename)
     source_html = (f'<p class="portfolio-credit">{e(source.get("label", "Photo"))}: <a href="{e(source["url"])}" target="_blank" rel="noopener noreferrer">{e(source["name"])}<span class="sr-only"> (opens in a new tab)</span></a></p>' if source and filename not in new_nancy_event_images else '')
-    poster_class = ' portfolio-card--poster' if photo in (0, 2, 26, 27, 28, 32, 34, 'charbel-rouhana-aub-echo-2026.jpg', 'cartoon-orchestra-doha-2025.png', 'nancy-temecula-2023.jpg', 'nancy-byblos-2024.jpg') else ''
+    alt = gallery_sources.get(filename, {}).get("alt", alt)
+    poster_class = ' portfolio-card--poster' if photo in (0, 2, 26, 27, 28, 32, 34, 'charbel-rouhana-aub-echo-2026.jpg', 'cartoon-orchestra-doha-2025.png', 'nancy-temecula-2023.jpg', 'nancy-byblos-2024.jpg', 'marwan-khoury-casino-du-liban-2026.webp', 'boudchart-beirut-hall-2026.webp') else ''
     featured_attr = ' data-featured' if featured else ''
     date_html = (f'<time class="portfolio-date" datetime="{project_dates[slug][0]}">{e(project_dates[slug][1])}</time>'
                  if slug in project_dates else '<span class="portfolio-date">Ongoing practice</span>')

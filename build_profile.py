@@ -40,6 +40,14 @@ SITE = "https://www.jeanpierreboutros.com/"
 
 PRODUCTIONS = [
     (
+        "Boudchart - Beirut Hall", "boudchart-beirut-hall-2026",
+        "FOH engineer | Sin El Fil, Lebanon | 26 December 2026", "",
+    ),
+    (
+        "Marwan Khoury - Casino du Liban", "marwan-khoury-casino-du-liban-2026",
+        "Monitor engineer | Jounieh, Lebanon | 18 December 2026", "",
+    ),
+    (
         "RY X & Qatar Philharmonic Orchestra", "ry-x-qatar-philharmonic-doha",
         "FOH engineer | Doha | 23 November 2026",
         "Doha Film Festival, Qatar National Convention Centre.",

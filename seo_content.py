@@ -12,6 +12,12 @@ PRODUCTS = [
 # Short, individually written search snippets. Full production names remain in
 # the visible headings and records; character counts are editorial guardrails.
 PROJECT_METADATA = {
+    "marwan-khoury-casino-du-liban-2026": (
+        "Marwan Khoury at Casino du Liban | Monitor Engineer",
+        "Jean-Pierre Boutros was monitor engineer for Marwan Khoury at Casino du Liban Theatre, Jounieh, Lebanon, on 18 December 2026."),
+    "boudchart-beirut-hall-2026": (
+        "Boudchart at Beirut Hall | FOH Engineer Jean-Pierre Boutros",
+        "Jean-Pierre Boutros was FOH engineer for Boudchart at Beirut Hall Venue, Sin El Fil, Lebanon, on 26 December 2026."),
     "nancy-ajram-qatar-fashion-2022": ("Nancy Ajram Qatar Fashion United | FOH and Monitor Engineer", "Jean-Pierre Boutros was FOH and monitor engineer for Nancy Ajram at Qatar Fashion United, Doha, on 16 December 2022."),
     "nancy-ajram-ayla-aqaba-2022": ("Nancy Ajram Ayla Music Festival | Monitor Engineer", "Jean-Pierre Boutros was monitor engineer for Nancy Ajram at Ayla Music Festival in Aqaba, Jordan, on 18 June 2022."),
     "nancy-ajram-red-sea-2022": ("Nancy Ajram Red Sea Film Festival 2022 | Monitor Engineer", "Jean-Pierre Boutros was monitor engineer for Nancy Ajram at Red Sea Film Festival in Jeddah, Saudi Arabia on 8 December 2022."),

@@ -2212,5 +2212,67 @@
         "height": 360
       }
     ]
+  },
+  "boudchart-beirut-hall-2026.webp": {
+    "width": 1566,
+    "height": 873,
+    "variants": [
+      {
+        "src": "photos/optimized/boudchart-beirut-hall-2026-160.webp",
+        "width": 160,
+        "height": 89
+      },
+      {
+        "src": "photos/optimized/boudchart-beirut-hall-2026-240.webp",
+        "width": 240,
+        "height": 134
+      },
+      {
+        "src": "photos/optimized/boudchart-beirut-hall-2026-480.webp",
+        "width": 480,
+        "height": 268
+      },
+      {
+        "src": "photos/optimized/boudchart-beirut-hall-2026-960.webp",
+        "width": 960,
+        "height": 535
+      },
+      {
+        "src": "photos/optimized/boudchart-beirut-hall-2026-1566.webp",
+        "width": 1566,
+        "height": 873
+      }
+    ]
+  },
+  "marwan-khoury-casino-du-liban-2026.webp": {
+    "width": 1862,
+    "height": 872,
+    "variants": [
+      {
+        "src": "photos/optimized/marwan-khoury-casino-du-liban-2026-160.webp",
+        "width": 160,
+        "height": 75
+      },
+      {
+        "src": "photos/optimized/marwan-khoury-casino-du-liban-2026-240.webp",
+        "width": 240,
+        "height": 112
+      },
+      {
+        "src": "photos/optimized/marwan-khoury-casino-du-liban-2026-480.webp",
+        "width": 480,
+        "height": 225
+      },
+      {
+        "src": "photos/optimized/marwan-khoury-casino-du-liban-2026-960.webp",
+        "width": 960,
+        "height": 450
+      },
+      {
+        "src": "photos/optimized/marwan-khoury-casino-du-liban-2026-1600.webp",
+        "width": 1600,
+        "height": 749
+      }
+    ]
   }
 }

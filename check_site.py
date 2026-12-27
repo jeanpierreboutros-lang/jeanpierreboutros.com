@@ -165,7 +165,7 @@ def main():
     tree = ET.parse(ROOT / "sitemap.xml")
     entries = tree.findall("{*}url")
     urls = [entry.findtext("{*}loc") for entry in entries]
-    assert len(urls) == len(set(urls)) == 60, "Expected 60 unique canonical pages"
+    assert len(urls) == len(set(urls)) == 62, "Expected 62 unique canonical pages"
     inventory = {ROOT / url.removeprefix(SITE).strip("/") / "index.html" for url in urls}
     assert inventory == set(ROOT.rglob("index.html")), "Sitemap must cover every generated HTML page"
     pages = {}
@@ -248,16 +248,21 @@ def main():
                 incoming[target[0]] += 1
     assert all(incoming[path] for path in pages if path != ROOT / "index.html"), "Orphan page"
     home = pages[ROOT / "index.html"]
-    assert len(home.cards) == len(home.dialogs) == 48
+    assert len(home.cards) == len(home.dialogs) == 50
     assert sum("data-featured" in card for card in home.cards) == 6
-    assert Counter(card["data-category"] for card in home.cards) == {"foh": 29, "monitors": 13, "broadcast": 1, "studio": 3, "technical": 2}
+    assert Counter(card["data-category"] for card in home.cards) == {"foh": 30, "monitors": 14, "broadcast": 1, "studio": 3, "technical": 2}
     home_text = (ROOT / "index.html").read_text()
     project_dates = re.findall(r'<time class="portfolio-date" datetime="([^"]+)">', home_text)
-    assert len(project_dates) == 46 and project_dates == sorted(project_dates, reverse=True), "Project date order"
+    assert len(project_dates) == 48 and project_dates == sorted(project_dates, reverse=True), "Project date order"
     years = re.findall(r'data-project-year-group="([^"]+)"', home_text)
     assert years == list(dict.fromkeys(d[:4] for d in project_dates)) + ["ongoing"], "Project year groups"
     assert all(card["data-project-year"] == "ongoing" for card in home.cards[-2:]), "Ongoing studio practices"
-    assert home.cards[0]["data-project-card"] == "ry-x-qatar-philharmonic-doha", "Most recent project first"
+    assert [card["data-project-card"] for card in home.cards[:2]] == ["boudchart-beirut-hall-2026", "marwan-khoury-casino-du-liban-2026"], "December concerts lead the chronology"
+    for slug, event_date in (("boudchart-beirut-hall-2026", "2026-12-26"), ("marwan-khoury-casino-du-liban-2026", "2026-12-18")):
+        event_text = (ROOT / "projects" / slug / "index.html").read_text()
+        assert f'"temporalCoverage":"{event_date}"' in event_text, (slug, "Production date")
+        assert "Event artwork" in event_text and "Beiruting" in event_text, (slug, "Accurate image label and attribution")
+        assert f"/projects/{slug}/" in (ROOT / "live-sound-engineer/index.html").read_text(), (slug, "Service link")
     ry_x = (ROOT / "projects/ry-x-qatar-philharmonic-doha/index.html").read_text()
     assert all(value in ry_x for value in ("RY X", "Qatar Philharmonic Orchestra", "FOH engineer", "23 November 2026", "Auditorium 3", "QNCC", "Doha Film Festival")), "RY X role, orchestra, venue, festival and date"
     assert "2026-11-23" in project_dates and '"temporalCoverage":"2026-11-23"' in ry_x, "RY X production date"
@@ -266,7 +271,7 @@ def main():
     tarteeb = (ROOT / "projects/tarteeb-shareet-doha/index.html").read_text()
     assert all(value in tarteeb for value in ("FOH engineer", "14 November 2026", "Al Mayassa Theatre", "QNCC", "Tarteeb")), "Tarteeb role, venue and date"
     assert "2026-11-14" in project_dates, "Tarteeb date in chronology"
-    assert len(re.findall(r'<h4>.*?</h4>', home_text)) >= 48, "Project headings nested under year headings"
+    assert len(re.findall(r'<h4>.*?</h4>', home_text)) >= 50, "Project headings nested under year headings"
     for slug, works in {
         "recording-engineer": ("Warana Eh", "Nour", "Mech Rah Khallik Tfell"),
         "mixing-mastering": ("Men Nazra", "Noss Omry", "Golden Album"),
@@ -283,6 +288,8 @@ def main():
     assert all(link["href"] == gallery[int(link["data-gallery-index"])]["src"] for link in home.gallery_links)
     assert len(home.downloads) == 3 and len(set(home.downloads)) == 1
     for slug, role in {
+        "marwan-khoury-casino-du-liban-2026": "Monitor engineer for Marwan Khoury",
+        "boudchart-beirut-hall-2026": "FOH engineer",
         "baligh-hamdi-night": "Monitor engineer for Nancy Ajram",
         "warda-night": "Monitor engineer for Nancy Ajram",
         "night-of-arab-stars": "Monitor engineer for Nancy Ajram",
@@ -314,7 +321,7 @@ def main():
     if args.vocabulary:
         checked = vocabulary_check([p.json[0] for p in pages.values()], args.vocabulary)
         print(f"PASS: {checked} Schema.org property/domain/range checks against official vocabulary")
-    print("PASS: 60 pages; complete sitemap; unique concise metadata/H1s; canonicals and breadcrumbs; local assets, fragments and ARIA references; no orphan pages; 48 projects and 40 gallery photographs; software entities; verified roles; search access and GPTBot exclusion.")
+    print("PASS: 62 pages; complete sitemap; unique concise metadata/H1s; canonicals and breadcrumbs; local assets, fragments and ARIA references; no orphan pages; 50 projects and 40 gallery photographs; software entities; verified roles; search access and GPTBot exclusion.")
 
 
 if __name__ == "__main__":

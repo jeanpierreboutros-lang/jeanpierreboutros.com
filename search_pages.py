@@ -45,6 +45,11 @@ PAGE_REVIEW_DATES.update({path: "2026-11-24" for path in (
 )})
 # Targeted metadata correction reviewed on 4 December; production dates stay unchanged.
 PAGE_REVIEW_DATES["/projects/studio-integration/"] = "2026-12-04"
+PAGE_REVIEW_DATES.update({path: "2026-12-27" for path in (
+    "/", "/projects/", "/live-sound-engineer/", "/international-projects/",
+    "/projects/marwan-khoury-casino-du-liban-2026/",
+    "/projects/boudchart-beirut-hall-2026/",
+)})
 
 
 def absolute(path):
@@ -391,6 +396,7 @@ def render_search_pages(context):
         filename = gallery[photo][0] if isinstance(photo, int) else photo
         alt = next((entry[2] for entry in gallery if entry[0] == filename),
                    "Cartoon Orchestra event artwork for QNCC, Doha" if filename == "cartoon-orchestra-doha-2025.png" else "AUB concert poster for Echo – Sadā by Charbel Rouhana" if filename == "charbel-rouhana-aub-echo-2026.jpg" else f"Nancy Ajram event image · {filename}" if filename.startswith("nancy-") else "Studio audio equipment used in Jean-Pierre Boutros’s engineering work")
+        alt = sources.get(filename, {}).get("alt", alt)
         article = article_by_slug[slug]
         summary = next((plain(p) for p in re.findall(r'<p(?! class="project-index")[^>]*>(.*?)</p>', article, re.S)
                         if len(plain(p)) > 70), f"{role} · {production} · {location}")
@@ -430,6 +436,8 @@ def render_search_pages(context):
                          f'{e(group["name"])} · {e(work_title)} · {e(work["role"])}</a></li>')
             body += '</ul></section>'
         related_by_project = {
+            "marwan-khoury-casino-du-liban-2026": ["baligh-hamdi-night", "ehdeniyat-adam"],
+            "boudchart-beirut-hall-2026": ["ry-x-qatar-philharmonic-doha", "tarteeb-shareet-doha"],
             "nancy-ajram-alamein-2023": ["nancy-ajram-mississauga-2024", "nancy-ajram-olympia"],
             "nancy-ajram-casino-liban-2023": ["nancy-ajram-mississauga-2024", "nancy-ajram-olympia"],
             "nancy-ajram-alula-2024": ["nancy-ajram-mississauga-2024", "nancy-ajram-olympia"],
@@ -545,7 +553,7 @@ def render_search_pages(context):
         ("Saudi Arabia", ["baligh-hamdi-night", "warda-night", "night-of-arab-stars"]),
         ("United Arab Emirates", ["nancy-ajram-expo-dubai"]),
         ("Turkey", ["al-sharq-symphony"]),
-        ("Lebanon", ["charbel-rouhana-aub-2026", "beirut-the-sea-lover", "mazeej-ndu", "nancy-ajram-jounieh", "marcel-khalife-baalbeck", "zade-dirani-dbayeh", "beiteddine-marco-polo", "abeer-nehme-baalbeck", "marina-viotti", "lebanese-philharmonic-diman",
+        ("Lebanon", ["boudchart-beirut-hall-2026", "marwan-khoury-casino-du-liban-2026", "charbel-rouhana-aub-2026", "beirut-the-sea-lover", "mazeej-ndu", "nancy-ajram-jounieh", "marcel-khalife-baalbeck", "zade-dirani-dbayeh", "beiteddine-marco-polo", "abeer-nehme-baalbeck", "marina-viotti", "lebanese-philharmonic-diman",
                      "ehdeniyat-abeer-nehme", "ehdeniyat-al-shami", "ehdeniyat-adam",
                      "papal-broadcast", "studio-jpb"]),
     ]

@@ -33,7 +33,7 @@ SERVICES = [
         ],
         "capabilities": ["Front-of-house concert mixing", "Artist monitor engineering", "Festival performance mixing", "Live music and theatre productions"],
         "brief": ["Artist, venue, country and show dates", "FOH or monitor position required", "Stage plot, input list and artist rider", "House system, available console and local audio crew"],
-        "projects": ["ry-x-qatar-philharmonic-doha", "tarteeb-shareet-doha", "nancy-ajram-olympia", "abeer-nehme-baalbeck", "ehdeniyat-al-shami", "ehdeniyat-abeer-nehme", "baligh-hamdi-night", "marcel-khalife-amman", "zade-dirani-dbayeh", "zade-dirani-amman", "marcel-khalife-baalbeck", "nancy-ajram-jounieh", "mazeej-ndu"],
+        "projects": ["boudchart-beirut-hall-2026", "marwan-khoury-casino-du-liban-2026", "ry-x-qatar-philharmonic-doha", "tarteeb-shareet-doha", "nancy-ajram-olympia", "abeer-nehme-baalbeck", "ehdeniyat-al-shami", "ehdeniyat-abeer-nehme", "baligh-hamdi-night", "marcel-khalife-amman", "zade-dirani-dbayeh", "zade-dirani-amman", "marcel-khalife-baalbeck", "nancy-ajram-jounieh", "mazeej-ndu"],
         "faq": [
             ("What is the difference between FOH and monitor engineering?", "FOH is the mix for the audience. Monitor engineering is the performer’s stage mix. Jean-Pierre has documented credits in both roles; the assignment is agreed for the particular show."),
             ("Can I book Jean-Pierre for a festival performance?", "Yes. His festival credits include FOH for Abeer Nehme and Al Shami, and monitors for Adam, at Ehdeniyat 2025. Send the artist, dates, location and required position to discuss your production."),

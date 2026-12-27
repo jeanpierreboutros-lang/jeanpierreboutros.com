@@ -1,6 +1,8 @@
 # Worldwide SEO and AI search implementation
 
-**Current status, 4 December 2026:** KnownHost reports content release `7b6f8b4` deployed. The site contains 60 canonical pages, 48 projects (29 FOH-filter / 13 monitors-filter), and 40 gallery photographs. The studio project title is now distinct, and all 60 local page checks plus 7,506 Schema.org vocabulary checks pass. Google's post-deployment live test contains the corrected title. See [current maintenance and verification limits](MAINTENANCE-2026-12-04.md).
+**Prepared release, 27 December 2026:** the two December concert additions produce 62 canonical pages, 50 projects (30 FOH-filter / 14 monitors-filter), 45 collaboration names and 40 gallery photographs. Local content/build checks, all 62 HTML5 parses, 7,758 Schema.org vocabulary checks, desktop/mobile review and the one-page PDF checks pass. KnownHost publication and focused live verification remain pending. See [the December event release](DECEMBER-EVENTS-2026-12-27.md).
+
+**Previous status, 4 December 2026:** KnownHost reports content release `7b6f8b4` deployed. The site contains 60 canonical pages, 48 projects (29 FOH-filter / 13 monitors-filter), and 40 gallery photographs. The studio project title is now distinct, and all 60 local page checks plus 7,506 Schema.org vocabulary checks pass. Google's post-deployment live test contains the corrected title. See [current maintenance and verification limits](MAINTENANCE-2026-12-04.md).
 
 ## Historical verification — 24 November 2026
 
@@ -63,7 +65,7 @@ GA4 event-receipt evidence remains dated 16 November.
 
 ## Historical addition — 16 November 2026
 
-Shareet · Tarteeb at QNCC, Doha, on 14 November 2026 was added with the owner-confirmed FOH role. That release contained 40 canonical pages, 29 projects (17 FOH), 35 gallery images and 41 collaboration names. Shareet led the index then; RY X leads it now. See [the original release/registration report](RELEASE-2026-11-16.md) and [Tarteeb research](tarteeb-shareet-research-2026-11-16.json).
+Shareet · Tarteeb at QNCC, Doha, on 14 November 2026 was added with the owner-confirmed FOH role. That release contained 40 canonical pages, 29 projects (17 FOH), 35 gallery images and 41 collaboration names. Shareet led the index then; the December additions now lead the prepared index. See [the original release/registration report](RELEASE-2026-11-16.md) and [Tarteeb research](tarteeb-shareet-research-2026-11-16.json).
 
 ## Historical published release — 3 November 2026
 
@@ -182,7 +184,7 @@ hreflang clusters or country doorway pages were created.
 
 ## Project and studio credit coverage
 
-The 28 project paths present on 3 November are listed below. Shareet and RY X were added later; the current register contains 30 projects. The [README project register](../README.md#current-project-register)
+The 28 project paths present on 3 November are listed below. Shareet and RY X were added later; the prepared current register contains 50 projects. The [README project register](../README.md#current-project-register)
 records dates, venues and Jean-Pierre's exact roles.
 
 ```text
