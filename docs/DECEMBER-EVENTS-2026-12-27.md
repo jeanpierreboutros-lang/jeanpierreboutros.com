@@ -1,8 +1,9 @@
 # Marwan Khoury and Boudchart - December concert additions
 
-Prepared 27 December 2026, Asia/Beirut. **Publication pending:** implementation,
-local tests, browser checks and the updated profile are complete. KnownHost
-deployment and focused live verification have not yet been completed.
+Published 27 December 2026, Asia/Beirut. **Content release `29c9d50` is live on KnownHost.**
+cPanel reported deployment complete and Last Deployed SHA
+`29c9d506ed5dcf11c3cdee6a84b1705740ef177e`, displaying 27 December 2026,
+4:11:01 PM. Local checks, desktop/mobile review and the updated profile passed.
 
 ## Confirmed project records
 
@@ -94,9 +95,10 @@ two newer concerts precede them. Historical event dates and credits are retained
 
 ## Publication and rollback
 
-Deploy through the existing KnownHost cPanel repository after pushing the
-reviewed content commit. Confirm remote HEAD and Last Deployed SHA. No DNS,
-email, security, billing or unrelated hosting change is part of this release.
+The reviewed commit was pushed to the existing GitHub `main`, pulled into the
+KnownHost cPanel repository and deployed. HEAD and Last Deployed SHA matched.
+The first Git push timed out; the verified retry succeeded using HTTP/1.1.
+No DNS, email, security, billing or unrelated hosting change was made.
 
 Use the repository's bounded `audit_requests.py` runner for production HTTP
 checks: one active audit, sequential fetches, at least three seconds between
@@ -110,3 +112,25 @@ push and redeploy the resulting HEAD. The deployment does not purge files;
 remove only the two new project directories/assets if a full rollback requires
 it, preserving unrelated site files. All earlier source artwork and existing
 portfolio content remain in Git history.
+
+## Focused production verification
+
+The bounded audit completed **8 of 8 planned fetches**, sequentially with a
+three-second interval, no interrupted coverage and no stop condition. All
+returned direct HTTP 200 and matched the reviewed local bytes:
+
+- Homepage, including both roles, dates and updated PDF fingerprint.
+- Both dedicated project pages.
+- XML sitemap containing 62 canonical URLs.
+- Updated one-page profile PDF.
+- One 960px responsive image for each new project.
+- Supplementary `llms.txt`.
+
+The public browser separately showed both entries at the top of the 50-project
+index and confirmed that both artwork images loaded. The website was left open
+for review. This was a focused release check, not a new full-site crawl,
+performance audit, indexing confirmation or search-console submission. Raw
+network evidence remains local, outside the public repository.
+
+Documentation-only commits may follow the deployed content commit; those files
+are excluded from the website deployment and do not require another deployment.

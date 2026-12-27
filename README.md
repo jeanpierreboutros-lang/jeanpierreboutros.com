@@ -1,6 +1,6 @@
 # jeanpierreboutros.com
 
-**Prepared release, 27 December 2026:** Marwan Khoury at Casino du Liban (18 December, monitors) and Boudchart at Beirut Hall (26 December, FOH) are added in the existing project format, with attributed event artwork and an updated one-page profile. The build contains 62 canonical pages, 50 projects (30 FOH-filter / 14 monitors-filter), 45 collaborations and 40 gallery photographs. Publication status and checks are in [the December event release](docs/DECEMBER-EVENTS-2026-12-27.md).
+**Published release, 27 December 2026:** Marwan Khoury at Casino du Liban (18 December, monitors) and Boudchart at Beirut Hall (26 December, FOH) are added in the existing project format, with attributed event artwork and an updated one-page profile. The build contains 62 canonical pages, 50 projects (30 FOH-filter / 14 monitors-filter), 45 collaborations and 40 gallery photographs. Content commit `29c9d50` is deployed on KnownHost; eight focused live URLs match the reviewed files. Publication checks are in [the December event release](docs/DECEMBER-EVENTS-2026-12-27.md).
 
 **Previous release, 4 December 2026:** metadata correction `7b6f8b4` is deployed on KnownHost, retaining the 29 November StudioJPB redirect fix. The site contains 60 canonical pages, 48 projects (29 FOH-filter / 13 monitors-filter) and 40 gallery photographs. Google's post-deployment live test contains the corrected studio project title. See [current maintenance and handoff](docs/MAINTENANCE-2026-12-04.md) for checks, limits and remaining work.
 
